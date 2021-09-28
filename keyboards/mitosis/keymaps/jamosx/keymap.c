@@ -41,9 +41,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
  
    [_HANDS] = LAYOUT( /* hands on layout */
-    KC_Q,  KC_C,   KC_H,    KC_P,    KC_V ,         KC_K,   KC_Y,   KC_O , KC_J,    KC_SCLN,
-    KC_R,  KC_S,   KC_N,    KC_T,    KC_G,          KC_W,   KC_U,   KC_E,  KC_I, KC_A,
-    KC_X , KC_M,   KC_L,    KC_D, KC_B,    KC_Z,   KC_F,   KC_COMM, KC_DOT,  KC_ENT,
+    KC_Q,       KC_W,   KC_D, KC_F, KC_P,         KC_J,    KC_U,  KC_I, KC_Y,  KC_SCLN,   
+    KC_A,      KC_S, KC_R,      KC_T,  KC_G,      KC_H,  KC_N,  KC_E,  KC_O,  KC_L,        
+    KC_Z, KC_X,  KC_C,  KC_V, KC_B,     KC_K,  KC_M,  GUI_T(KC_COMM), KC_DOT, KC_ENT,
            _______, _______,_______, _______,       _______, _______, _______, DF(_STD),
            _______, _______, _______, _______,       _______, _______, _______, _______
   ),
@@ -114,6 +114,7 @@ void matrix_scan_user(void) {
             set_led_red;
             break;
         default:
+
             break;
     }
 };
