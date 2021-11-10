@@ -33,7 +33,7 @@ enum custom_keycodes {
 #define KC_SPM1 LSFT_T(KC_SPC)
 #define KC_BSM2 LT(2, KC_BSPC)
 #define KC_GUTA GUI_T(KC_ENT)
-#define KC_CLGV LT(3, KC_TAB)
+#define KC_CLGV LT(3, KC_SPC)
 
 
 
