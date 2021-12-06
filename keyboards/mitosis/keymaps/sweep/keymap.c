@@ -14,13 +14,12 @@
 #define MOUSEKEY_WHEEL_TIME_TO_MAX 40
 
 #define KC_SPM1 LSFT_T(KC_SPC)
-#define KC_BSM2 LT(2, KC_BSPC)
+#define KC_BSM2 LT(1, KC_BSPC)
 #define KC_GUTA GUI_T(KC_ENT)
-#define KC_CLGV LT(3, KC_TAB)
+#define KC_CLGV LT(2, KC_SPC)
 
 enum custom_layers {
   _QWERTY,
-  _AKIN,
   _LOWER,
   _RAISE
 };
@@ -34,35 +33,27 @@ enum custom_keycodes {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
  [_QWERTY] = LAYOUT( /* QWERTY */
-    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,            KC_Y,   KC_U,   KC_I,    KC_O,   KC_P,
-    KC_A, KC_S,    KC_D,    KC_F,    KC_G,               KC_H,    KC_J,  KC_K,    KC_L,   KC_SCLN,
-    CTL_T(KC_Z), LALT_T(KC_X), KC_C, LSFT_T(KC_V),  KC_B,            KC_N,    KC_M,  KC_COMM, LALT_T(KC_DOT), CTL_T(KC_ENT),
-             KC_GUTA, KC_CLGV,  _______, _______,           KC_SPM1, KC_BSM2,_______, _______,
-                _______, _______, _______, _______,         _______, _______, _______, _______
-  ),
-
-  [_AKIN] = LAYOUT( /* QWERTY */
-    KC_P, KC_W,  KC_D, KC_F, KC_Q,         LALT_T(KC_DOT),   KC_J,  KC_U,  KC_Y,    KC_SCLN,   
-    KC_A, KC_S,   KC_R, KC_T,  KC_G,      KC_H,  KC_N, KC_E,   KC_O, KC_I,        
-    CTL_T(KC_Z), LALT_T(KC_X), KC_C, KC_V, KC_B,     KC_COMM,  KC_M, KC_L,  KC_K,  CTL_T(KC_ENT),
-                 _______, _______,KC_CLGV, KC_GUTA,           KC_SPM1, KC_BSM2,_______, _______,
-                _______, _______, _______, _______,         _______, _______, _______, _______
+    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                 CTL_T(KC_ENT),  LALT_T(KC_DOT),   KC_COMM, KC_M,  KC_L,  
+    KC_A, KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_SPM1, KC_BSM2,   KC_P, KC_N ,
+    CTL_T(KC_Z), LALT_T(KC_X), KC_C, LSFT_T(KC_V),  KC_B,        KC_SCLN,    KC_O,   KC_I,  KC_U,     KC_Y, 
+             KC_CLGV, KC_GUTA,  _______, _______,           _______, KC_K,  _______, _______,
+                _______, _______,_______, _______,         KC_J, _______, _______, _______
   ),
 
   [_LOWER] = LAYOUT( /* [> LOWER <] */
-    KC_EXLM,   KC_AT,    KC_HASH,   KC_DLR,  KC_PERC,         KC_CIRC, KC_AMPR,  KC_ASTR,   KC_LPRN,   KC_RPRN,   
-    KC_1,       KC_2,    KC_3,      KC_4,    KC_5,            KC_6,    KC_7,    KC_8,    KC_9,    KC_0,
-    KC_MS_L,  KC_MS_D,   KC_MS_U,   KC_MS_R, KC_BTN1,          KC_LT,   KC_GT,  KC_TILD,  KC_SLSH, KC_QUES,
-                                    _______, _______, _______, _______,       _______, _______, _______, _______,
-                                    _______, _______, _______, _______,       _______, _______, _______, _______
+    KC_EXLM,   KC_AT,    KC_HASH,   KC_DLR,  KC_PERC,        KC_QUES, KC_SLSH,   KC_TILD,   KC_GT,    KC_9,
+    KC_1,       KC_2,    KC_3,      KC_4,    KC_5,            KC_6,    _______, _______,   KC_RPRN,     KC_LT,  
+    KC_MS_L,  KC_MS_D,   KC_MS_U,   KC_MS_R, KC_BTN1,          KC_0,  KC_LPRN,KC_ASTR, KC_AMPR,     KC_CIRC,
+                                    _______, _______, _______, _______,       _______,  KC_8,  _______, _______,
+                                    _______, _______, _______, _______,       KC_7, _______, _______, _______
   ),
 
   [_RAISE] = LAYOUT( /* [> RAISE <] */
-    KC_ESC,    KC_DEL,   KC_UP,  DF(_QWERTY), DF(_AKIN),        KC_GRV, KC_PIPE, KC_UNDS, KC_PLUS, KC_DQUO,
-    JON,   KC_LEFT,  KC_DOWN,  KC_RGHT, ARROW,                  KC_LCBR, KC_RCBR, KC_MINS, KC_EQL, KC_QUOT,
-    KC_LCTL,  KC_LALT, KC_LSFT,  KC_SPC,   DARROW,              KC_LBRC, KC_RBRC,  KC_BSLS, KC_RALT, KC_RCTL,
-                                    _______, _______, _______, _______,       _______, _______, _______, _______,
-                                    _______, _______, _______, _______,       _______, _______, _______, _______
+    KC_ESC,    KC_DEL,   KC_UP,  JON, _______,            KC_RCTL, KC_RALT,  KC_BSLS, KC_RBRC,  KC_EQL,   
+    KC_TAB,   KC_LEFT,  KC_DOWN,  KC_RGHT, ARROW,                  KC_LCBR,  _______,_______, KC_DQUO, KC_LBRC, 
+    KC_LCTL,  KC_LALT, KC_LSFT,  KC_SPC,   DARROW,               KC_QUOT, KC_PLUS,KC_UNDS, KC_PIPE,KC_GRV,
+                                    _______, _______, _______, _______,       _______, KC_MINS,_______, _______, 
+                                    _______, _______, _______, _______,       KC_RCBR, _______, _______, _______
   )
 };
 

@@ -47,7 +47,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define MASTER_LEFT
 #define USE_SERIAL
 #define SOFT_SERIAL_PIN D2
-#define DEBOUNCE 5
+#define DEBOUNCE 10
 
 /* disable these deprecated features by default */
 #define NO_ACTION_MACRO
