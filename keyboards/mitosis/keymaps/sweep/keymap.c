@@ -14,12 +14,13 @@
 #define MOUSEKEY_WHEEL_TIME_TO_MAX 40
 
 #define KC_SPM1 LSFT_T(KC_SPC)
-#define KC_BSM2 LT(1, KC_BSPC)
+#define KC_BSM2 LT(2, KC_BSPC)
 #define KC_GUTA GUI_T(KC_ENT)
-#define KC_CLGV LT(2, KC_SPC)
+#define KC_CLGV LT(3, KC_SPC)
 
 enum custom_layers {
   _QWERTY,
+  _AKIN,
   _LOWER,
   _RAISE
 };
@@ -40,6 +41,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                 _______, _______,_______, _______,         KC_J, _______, _______, _______
   ),
 
+  [_AKIN] = LAYOUT( /* QWERTY */
+    KC_Q, KC_W,  KC_D, KC_F,   KC_P,                 CTL_T(KC_ENT),  LALT_T(KC_DOT),   KC_COMM, KC_M,  KC_I,   
+    KC_A,  KC_S, KC_R,  KC_T,  KC_G,                       KC_H,    KC_SPM1, KC_BSM2,   KC_Y, KC_J ,
+    LSFT_T(KC_Z), LALT_T(KC_X), KC_C, KC_V,  KC_B,         KC_SCLN,    KC_O,  KC_L,    KC_U,  KC_K,   
+             KC_CLGV, KC_GUTA,  _______, _______,           _______, KC_E,  _______, _______,
+                _______, _______,_______, _______,         KC_N, _______, _______, _______
+  ),
+
   [_LOWER] = LAYOUT( /* [> LOWER <] */
     KC_EXLM,   KC_AT,    KC_HASH,   KC_DLR,  KC_PERC,        KC_QUES, KC_SLSH,   KC_TILD,   KC_GT,    KC_9,
     KC_1,       KC_2,    KC_3,      KC_4,    KC_5,            KC_6,    _______, _______,   KC_RPRN,     KC_LT,  
@@ -49,9 +58,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
 
   [_RAISE] = LAYOUT( /* [> RAISE <] */
-    KC_ESC,    KC_DEL,   KC_UP,  JON, _______,            KC_RCTL, KC_RALT,  KC_BSLS, KC_RBRC,  KC_EQL,   
+    KC_ESC,    KC_DEL,   KC_UP,  DF(_QWERTY), DF(_AKIN),             KC_RCTL, KC_RALT,  KC_BSLS, KC_RBRC,  KC_EQL,   
     KC_TAB,   KC_LEFT,  KC_DOWN,  KC_RGHT, ARROW,                  KC_LCBR,  _______,_______, KC_DQUO, KC_LBRC, 
-    KC_LCTL,  KC_LALT, KC_LSFT,  KC_SPC,   DARROW,               KC_QUOT, KC_PLUS,KC_UNDS, KC_PIPE,KC_GRV,
+    KC_LCTL,  KC_LALT, KC_LSFT,  JON,   DARROW,               KC_QUOT, KC_PLUS,KC_UNDS, KC_PIPE,KC_GRV,
                                     _______, _______, _______, _______,       _______, KC_MINS,_______, _______, 
                                     _______, _______, _______, _______,       KC_RCBR, _______, _______, _______
   )
