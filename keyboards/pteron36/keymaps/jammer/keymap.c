@@ -48,10 +48,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                         LT(3, KC_SPC) , KC_GUTA, LT(2, KC_TAB),    LT(3, KC_ESC),    KC_SPM1, KC_BSM2
   )
   ,[_AKIN] = LAYOUT_split_3x5_3( 
-    KC_P, KC_W,  KC_D, KC_F, KC_Q,          LALT_T(KC_DOT),   KC_J,  KC_U,  KC_Y,    KC_SCLN,   
-    KC_A, KC_S,   KC_R, KC_T,  KC_G,        KC_H,  KC_N, KC_E,   KC_O, KC_I,        
-    LT(3, KC_Z), LALT_T(KC_X), KC_C, KC_V, KC_B,       KC_COMM,  KC_M, KC_L,  KC_K,  CTL_T(KC_ENT),
-                        KC_CLGV, KC_GUTA, LT(2, KC_TAB),    KC_CLGV,    KC_SPM1, KC_BSM2
+    KC_Q, KC_W,  KC_D, KC_F,  KC_P,                        KC_K,  KC_U, KC_L, KC_O,   KC_Y,   
+    KC_A,  KC_S, KC_R,  KC_T,  KC_G,                        KC_H,  KC_N, KC_E,  KC_I,    KC_SCLN,     
+    LSFT_T(KC_Z), LALT_T(KC_X), KC_C, KC_V,  KC_B,          KC_J,  KC_M,   KC_COMM, LALT_T(KC_DOT),   CTL_T(KC_ENT),
+                LT(3, KC_SPC) , KC_GUTA, LT(2, KC_TAB),    LT(3, KC_ESC),    KC_SPM1, KC_BSM2
   )
   ,[_LOWER] = LAYOUT_split_3x5_3(
     KC_EXLM,   KC_AT,    KC_HASH,   KC_DLR,  KC_PERC,         KC_CIRC, KC_AMPR,  KC_ASTR,   KC_LPRN,   KC_RPRN,   
