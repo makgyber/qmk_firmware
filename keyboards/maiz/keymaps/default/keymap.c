@@ -16,8 +16,9 @@
 #include QMK_KEYBOARD_H
 
 enum custom_layers {
-  _QWERTY,
+   _QWERTY, 
   _AKIN,
+
   _LOWER,
   _RAISE
 };
@@ -34,24 +35,35 @@ enum custom_keycodes {
 #define KC_CLGV LT(3, KC_ESC)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
+
+//   [_AKIN] = LAYOUT( 
+//     KC_Q, KC_W, KC_F, KC_R,   KC_COMM,                       KC_Y,    KC_U,  KC_I, KC_O,   KC_P, 
+//     KC_A,  KC_S,  KC_D,  KC_T, KC_G,                        KC_H,     KC_N, KC_E,  KC_L,    KC_SCLN,
+//     CTL_T(KC_Z), LALT_T(KC_X), KC_C, KC_V,  KC_B,      KC_J,   KC_M,  KC_K,  KC_DOT,  KC_ENT,  
+//                 LT(2, KC_TAB), LT(3, KC_SPC) , KC_GUTA,          KC_SPM1, KC_BSM2, KC_CLGV
+//   )
+//     ,
     /* Base */
-    [_QWERTY] = LAYOUT  (
+  [_QWERTY] = LAYOUT  (
          KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,        KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,
          KC_A,    KC_S,    KC_D,    KC_F,    KC_G,        KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN,
-        LSFT_T(KC_Z), LALT_T(KC_X), KC_C, KC_V,  KC_B,            KC_N,    KC_M,  KC_COMM, LALT_T(KC_DOT), LSFT_T(KC_ENT),
-                        LT(2, KC_TAB), LT(3, KC_SPC) , KC_GUTA,          KC_SPM1, KC_BSM2, KC_RCTL
+        CTL_T(KC_Z), LALT_T(KC_X), KC_C, KC_V,  LSFT_T(KC_B),            KC_N,    KC_M,  GUI_T(KC_COMM), LALT_T(KC_DOT), CTL_T(KC_ENT),
+                        LT(2, KC_TAB), LT(3, KC_SPC) , KC_GUTA,          KC_SPM1, KC_BSM2, KC_CLGV
   )
 
+
+// hands down 
   ,[_AKIN] = LAYOUT( 
-    KC_Q, KC_W, KC_D,  KC_F,   KC_P,                  KC_K,   KC_U, KC_L, KC_I,        KC_Y,  
-    KC_A,  KC_S, KC_R,  KC_T,  KC_G,                        KC_H,  KC_N, KC_E,   KC_O,   KC_SCLN,     
-    LSFT_T(KC_Z), LALT_T(KC_X), KC_C, KC_V,  KC_B,          KC_J,  KC_M,   KC_COMM, LALT_T(KC_DOT),   CTL_T(KC_ENT),
-                LT(2, KC_TAB), LT(3, KC_SPC) , KC_GUTA,          KC_SPM1, KC_BSM2, KC_RCTL
+    KC_J, KC_G, KC_H, KC_P, KC_V,           KC_Q, KC_SCLN,  KC_DOT,  KC_SLSH,  KC_Z,           
+    KC_R,  KC_S, KC_N,  KC_T,  KC_B,         KC_COMM, KC_A  , KC_E, KC_I,  KC_L,   
+    KC_X, KC_F, KC_M,   KC_D, KC_K,          KC_C,   KC_U,  KC_O, KC_W, KC_Y,
+                LT(2, KC_TAB), LT(3, KC_SPC) , KC_GUTA,          KC_SPM1, KC_BSM2, KC_CLGV
   )
+
   ,[_LOWER] = LAYOUT(
-    KC_1,       KC_2,    KC_3,  KC_4,    KC_5,              KC_EXLM,   KC_AT,    KC_HASH,   KC_DLR,  KC_PERC,           
-    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,               KC_CIRC, KC_AMPR,  KC_ASTR,   KC_LPRN,   KC_RPRN, 
-    KC_MS_L, KC_MS_D,KC_MS_U, KC_MS_R, KC_BTN1,           KC_GRV,  KC_PIPE,  KC_TILD,  KC_SLSH, KC_QUES,
+    KC_EXLM,   KC_AT,    KC_HASH,   KC_DLR,  KC_PERC,       KC_CIRC, KC_AMPR,  KC_ASTR,   KC_LPRN,   KC_RPRN, 
+    KC_1,       KC_2,    KC_3,  KC_4,    KC_5,              KC_6,    KC_7,    KC_8,    KC_9,    KC_0,  
+    KC_BTN1, KC_MS_L, KC_MS_D,KC_MS_U, KC_MS_R,             KC_GRV,  KC_PIPE,  KC_TILD,  KC_SLSH, KC_QUES,
                                    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS  , KC_TRNS, KC_TRNS  
   )
   ,[_RAISE] = LAYOUT(

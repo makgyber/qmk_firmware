@@ -1,0 +1,81 @@
+// This is the Dvorak-friendly layout for the Mitosis by CarVac (/u/CarVac)
+// It features space on the left thumb, shift on the right thumb, a
+//  number layer with all the numbers on the home row, and a function layer
+//  that provides mouse keys among other things.
+
+#include QMK_KEYBOARD_H
+
+//Mousekeys
+#define MOUSEKEY_DELAY 300
+#define MOUSEKEY_INTERNAL 50
+#define MOUSEKEY_MAX_SPEED 20
+#define MOUSEKEY_TIME_TO_MAX 30
+#define MOUSEKEY_WHEEL_MAX_SPEED 8
+#define MOUSEKEY_WHEEL_TIME_TO_MAX 40
+
+
+enum custom_layers {
+  _QWERTY,
+  _NUM,
+  _NAV
+};
+
+enum custom_keycodes {
+    JON = SAFE_RANGE, 
+    ARROW, 
+    DARROW
+};
+
+const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
+
+ [_QWERTY] = LAYOUT( /* QWERTY */
+    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,        KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,
+    KC_A,    KC_S,    KC_D,    KC_F,    KC_G,        KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN,
+    LCTL_T(KC_Z),    LALT_T(KC_X),  LSFT_T(KC_C),    KC_V,    KC_B,        KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_ENT, 
+             GUI_T(KC_ENT),    LT(3,KC_TAB),  LT(2, KC_SPC),    _______,      LSFT_T(KC_SPC),  LT(2, KC_BSPC),  LT(3, KC_DEL),    _______,
+             _______, _______, _______, _______,       _______, _______, _______, _______
+  )
+  ,[_NUM] = LAYOUT(
+    KC_EXLM,   KC_AT,    KC_HASH,   KC_DLR,  KC_PERC,  KC_CIRC, KC_AMPR,  KC_ASTR,   KC_LPRN,   KC_RPRN, 
+    KC_1,       KC_2,    KC_3,      KC_4,    KC_5,        KC_6,    KC_7,    KC_8,    KC_9,    KC_0,              
+    KC_MS_L, KC_MS_D,KC_MS_U, KC_MS_R, KC_BTN1,           KC_GRV,  KC_PIPE,  KC_TILD,  KC_SLSH, KC_QUES,
+                        _______, _______, _______, _______,       _______, _______, _______, _______ ,
+                        _______, _______, _______, _______,       _______, _______, _______, _______
+  )
+  ,[_NAV] = LAYOUT(
+    KC_ESC, KC_DEL, KC_UP, KC_PGDN, KC_HOME,     KC_GRV,KC_PIPE, KC_UNDS, KC_PLUS, KC_DQUO,
+    JON,  KC_LEFT,  KC_DOWN,  KC_RGHT, ARROW,       KC_LCBR, KC_RCBR, KC_MINS, KC_EQL, KC_QUOT,
+    C(KC_DOWN),C(KC_LEFT),  C(KC_UP), C(KC_RGHT),  DARROW,     KC_LBRC, KC_RBRC, KC_BSLS, KC_RGUI, KC_RCTL,
+                        _______, _______, _______, _______,       _______, _______, _______, _______,
+                        _______, _______, _______, _______,       _______, _______, _______, _______
+  )
+};
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case JON:
+            if (record->event.pressed) {
+                SEND_STRING("jon99");
+            } else {
+                // when keycode QMKURL is released
+            }
+            break;
+        case ARROW:
+            if (record->event.pressed) {
+                // when keycode QMKURL is pressed
+                SEND_STRING("->");
+            } else {
+                // when keycode QMKURL is released
+            }
+            break;
+        case DARROW:
+            if (record->event.pressed) {
+                // when keycode QMKURL is pressed
+                SEND_STRING("=>");
+            } else {
+                // when keycode QMKURL is released
+            }
+            break;
+    }
+    return true;
+}
