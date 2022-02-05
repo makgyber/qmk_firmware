@@ -32,20 +32,20 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,        KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,
     KC_A,    KC_S,    KC_D,    KC_F,    KC_G,        KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN,
     LCTL_T(KC_Z),    LALT_T(KC_X),  LSFT_T(KC_C),    KC_V,    KC_B,        KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_ENT, 
-             GUI_T(KC_ENT),    LT(3,KC_TAB),  LT(2, KC_SPC),    _______,      LSFT_T(KC_SPC),  LT(2, KC_BSPC),  LT(3, KC_DEL),    _______,
+             GUI_T(KC_ENT),    LT(_NUM,KC_TAB),  LT(_NAV, KC_SPC),    _______,      LSFT_T(KC_SPC),  LT(_NUM, KC_BSPC),  LT(_NAV, KC_DEL),    _______,
              _______, _______, _______, _______,       _______, _______, _______, _______
   )
   ,[_NUM] = LAYOUT(
     KC_EXLM,   KC_AT,    KC_HASH,   KC_DLR,  KC_PERC,  KC_CIRC, KC_AMPR,  KC_ASTR,   KC_LPRN,   KC_RPRN, 
     KC_1,       KC_2,    KC_3,      KC_4,    KC_5,        KC_6,    KC_7,    KC_8,    KC_9,    KC_0,              
-    KC_MS_L, KC_MS_D,KC_MS_U, KC_MS_R, KC_BTN1,           KC_GRV,  KC_PIPE,  KC_TILD,  KC_SLSH, KC_QUES,
+    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,           KC_GRV,  KC_PIPE,  KC_TILD,  KC_SLSH, KC_QUES,
                         _______, _______, _______, _______,       _______, _______, _______, _______ ,
                         _______, _______, _______, _______,       _______, _______, _______, _______
   )
   ,[_NAV] = LAYOUT(
-    KC_ESC, KC_DEL, KC_UP, KC_PGDN, KC_HOME,     KC_GRV,KC_PIPE, KC_UNDS, KC_PLUS, KC_DQUO,
-    JON,  KC_LEFT,  KC_DOWN,  KC_RGHT, ARROW,       KC_LCBR, KC_RCBR, KC_MINS, KC_EQL, KC_QUOT,
-    C(KC_DOWN),C(KC_LEFT),  C(KC_UP), C(KC_RGHT),  DARROW,     KC_LBRC, KC_RBRC, KC_BSLS, KC_RGUI, KC_RCTL,
+    KC_ESC, KC_DEL, KC_UP, KC_HOME, JON,           KC_GRV,KC_PIPE, KC_UNDS, KC_PLUS, KC_DQUO,
+    KC_LALT,  KC_LEFT,  KC_DOWN,  KC_RGHT, ARROW,     KC_LCBR, KC_RCBR, KC_MINS, KC_EQL, KC_QUOT,
+    KC_LCTL, KC_LSFT, KC_BTN1, KC_BTN2, DARROW,    KC_LBRC, KC_RBRC, KC_BSLS, KC_RGUI, KC_RCTL,
                         _______, _______, _______, _______,       _______, _______, _______, _______,
                         _______, _______, _______, _______,       _______, _______, _______, _______
   )
