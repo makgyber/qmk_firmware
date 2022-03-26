@@ -22,7 +22,8 @@ enum custom_layers {
   _QWERTY,
   _AKIN,
   _LOWER,
-  _RAISE
+  _RAISE,
+  _NUMPAD,
 };
 
 enum custom_keycodes {
@@ -35,16 +36,24 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
  [_QWERTY] = LAYOUT( /* QWERTY */
     KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                 CTL_T(KC_ENT),  LALT_T(KC_DOT),   KC_COMM, KC_M,  KC_L,  
-    KC_A, KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_SPM1, KC_BSM2,   KC_P, KC_N ,
-    CTL_T(KC_Z), LALT_T(KC_X), KC_C, LSFT_T(KC_V),  KC_B,        KC_SCLN,    KC_O,   KC_I,  KC_U,     KC_Y, 
+    LT(_NUMPAD, KC_A), KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_SPM1, KC_BSM2,   KC_P, KC_N ,
+    CTL_T(KC_Z), LALT_T(KC_X), LSFT_T(KC_C), KC_V,  KC_B,        KC_SCLN,    KC_O,   KC_I,  KC_U,     KC_Y, 
              KC_CLGV, KC_GUTA,  _______, _______,           _______, KC_K,  _______, _______,
                 _______, _______,_______, _______,         KC_J, _______, _______, _______
   ),
 
-  [_AKIN] = LAYOUT( /* QWERTY */
-    KC_Q, KC_W,  KC_D, KC_F,   KC_P,                    CTL_T(KC_ENT),  LALT_T(KC_DOT),   KC_COMM, KC_M,  KC_I,   
-    LSFT_T(KC_A),  KC_S, KC_R,  KC_T,  KC_G,              KC_H,    KC_SPM1, KC_BSM2,   KC_Y, KC_J ,
-    CTL_T(KC_Z), LALT_T(KC_X), KC_C, KC_V,  KC_B,         KC_SCLN,    KC_O,  KC_L,    KC_U,  KC_K,   
+//   [_AKIN] = LAYOUT( /* WORKMAN */
+//     KC_Q,   KC_D,    KC_R,   KC_W,  KC_M,                   CTL_T(KC_ENT),  LALT_T(KC_DOT),   GUI_T(KC_COMM), KC_L,  KC_O,   
+//     KC_A,       KC_S,    KC_H,      KC_T,    KC_G,              KC_Y,    KC_SPM1, KC_BSM2,   KC_SCLN, KC_K ,
+//     LCTL_T(KC_Z),  LALT_T(KC_X),  LSFT_T(KC_C),   KC_V,   KC_B,         KC_I,    KC_P,  KC_U,    KC_F,  KC_J,   
+//              KC_CLGV, KC_GUTA,  _______, _______,           _______, KC_E,  _______, _______,
+//                 _______, _______,_______, _______,         KC_N, _______, _______, _______
+//   ),
+
+    [_AKIN] = LAYOUT( /* COLEMAK-DH-KO */
+    KC_Q,   KC_W,   KC_D, KC_F,  KC_SCLN,                     CTL_T(KC_ENT),  LALT_T(KC_DOT),   GUI_T(KC_COMM), KC_M,  KC_O,   
+    LT(_NUMPAD, KC_A),  KC_S, KC_R,      KC_T,    KC_G,                  KC_H,    KC_SPM1, KC_BSM2,   KC_P, KC_K ,
+    LCTL_T(KC_Z),  LALT_T(KC_X),  LSFT_T(KC_C),  KC_V,  KC_B,          KC_I,    KC_L,   KC_U,    KC_Y, KC_J,   
              KC_CLGV, KC_GUTA,  _______, _______,           _______, KC_E,  _______, _______,
                 _______, _______,_______, _______,         KC_N, _______, _______, _______
   ),
@@ -61,6 +70,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_ESC,    KC_DEL,   KC_UP,  DF(_QWERTY), DF(_AKIN),             KC_RCTL, KC_RALT,  KC_BSLS, KC_RBRC,  KC_EQL,   
     KC_TAB,   KC_LEFT,  KC_DOWN,  KC_RGHT, ARROW,                  KC_LCBR,  _______,_______, KC_DQUO, KC_LBRC, 
     KC_LCTL,  KC_LALT, KC_LSFT,  JON,   DARROW,               KC_QUOT, KC_PLUS,KC_UNDS, KC_PIPE,KC_GRV,
+                                    _______, _______, _______, _______,       _______, KC_MINS,_______, _______, 
+                                    _______, _______, _______, _______,       KC_RCBR, _______, _______, _______
+  ),
+
+  [_NUMPAD] = LAYOUT( /* [> NUMPAD <] */
+    _______,  KC_7,  KC_8,  KC_9, KC_EQL,             KC_RCTL, KC_RALT,  KC_BSLS, KC_RBRC,  KC_EQL,   
+    _______,  KC_1,  KC_2,  KC_3, KC_0,                  KC_LCBR,  _______,_______, KC_DQUO, KC_LBRC, 
+    KC_LCTL,  KC_4,  KC_5,  KC_6, KC_MINS,               KC_QUOT, KC_PLUS,KC_UNDS, KC_PIPE,KC_GRV,
                                     _______, _______, _______, _______,       _______, KC_MINS,_______, _______, 
                                     _______, _______, _______, _______,       KC_RCBR, _______, _______, _______
   )

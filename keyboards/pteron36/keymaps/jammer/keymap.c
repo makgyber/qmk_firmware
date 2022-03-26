@@ -59,12 +59,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_MS_L, KC_MS_D,KC_MS_U, KC_MS_R, KC_BTN1,           KC_GRV,  KC_PIPE,  KC_TILD,  KC_SLSH, KC_QUES,
                         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS  , KC_TRNS, KC_TRNS  
   )
+
   ,[_RAISE] = LAYOUT_split_3x5_3(
     KC_ESC, KC_DEL, KC_UP, DF(_QWERTY), DF(_AKIN),     KC_GRV,KC_PIPE, KC_UNDS, KC_PLUS, KC_DQUO,
     JON,  KC_LEFT,  KC_DOWN,  KC_RGHT, ARROW,       KC_LCBR, KC_RCBR, KC_MINS, KC_EQL, KC_QUOT,
-    C(KC_DOWN),C(KC_LEFT),  C(KC_UP), C(KC_RGHT),  DARROW,     KC_LBRC, KC_RBRC, KC_BSLS, KC_RGUI, KC_RCTL,
+    KC_LCTRL,KC_LALT,  KC_LSFT, C(KC_RGHT),  DARROW,     KC_LBRC, KC_RBRC, KC_BSLS, KC_F2, KC_F12,
                                   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS  , KC_TRNS, KC_TRNS 
   )
+
   
   };
 
