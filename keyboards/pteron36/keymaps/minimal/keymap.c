@@ -21,6 +21,12 @@
 // Layer names don't all need to be of the same length, obviously, and you can also skip them
 // entirely and just use numbers.
 
+#define COPY G(KC_C)
+#define CUT G(KC_X)
+#define PASTE G(KC_V)
+#define SAVE G(KC_S)
+#define UNDO G(KC_Z)
+
 enum custom_layers {
   _ALPH,
   _BETA,
@@ -36,10 +42,9 @@ enum custom_keycodes {
     DARROW
 };
 
-const uint16_t PROGMEM goTo_NAVI_combo[] = {KC_H, KC_U, KC_O, COMBO_END};
+const uint16_t PROGMEM goTo_NAVI_combo[] = {KC_N, KC_A, KC_E, COMBO_END};
 combo_t key_combos[COMBO_COUNT] = {
     COMBO(goTo_NAVI_combo, DF(_NAVI)),
-  
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -67,9 +72,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   ,[_NAVI] = LAYOUT_split_3x5_3( 
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS,                                            KC_TRNS, KC_TRNS, KC_TRNS
+        KC_TRNS, SAVE, KC_DEL,DF(_ALPH), KC_TRNS,                              KC_TRNS, KC_ESC, KC_UP, KC_BSPC, KC_TRNS,
+        UNDO, CUT, COPY, PASTE, KC_TRNS,                                    KC_TRNS, KC_LEFT, KC_DOWN, KC_RIGHT, CTL_T(KC_ENT),
+        KC_TRNS,  KC_BSPC, KC_TRNS,                                            KC_TRNS, GUI_T(KC_TAB), KC_TRNS
   )
 
   ,[_SYM1] = LAYOUT_split_3x5_3( 

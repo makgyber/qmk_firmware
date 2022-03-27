@@ -35,7 +35,7 @@ enum custom_keycodes {
     DARROW
 };
 
-const uint16_t PROGMEM goTo_NAVI_combo[] = {KC_H, KC_E, KC_O, COMBO_END};
+const uint16_t PROGMEM goTo_NAVI_combo[] = { KC_T, KC_H ,  KC_E, COMBO_END};
 combo_t key_combos[COMBO_COUNT] = {
     COMBO(goTo_NAVI_combo, DF(_NAVI)),
   
@@ -44,16 +44,16 @@ combo_t key_combos[COMBO_COUNT] = {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   [_ALPH] = LAYOUT_split_3x5_3(
-        LALT_T(KC_W), KC_R, KC_A,KC_F, LALT_T(KC_P),                 KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
-        LCTL_T(KC_T), KC_H, KC_E, KC_O, LCTL_T(KC_D),                KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
-        LSFT_T(KC_S), KC_N, KC_I,KC_U,  LSFT_T( KC_Y),               KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
+        LALT_T(KC_F), KC_D, KC_N, KC_I, LALT_T(KC_G),                 KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
+        LCTL_T(KC_S),KC_T, KC_H ,  KC_E, LCTL_T(KC_O),                KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
+        LSFT_T(KC_C),KC_W , KC_R, KC_A, LSFT_T(KC_U),               KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
         LT(_NUMB, KC_BSPC), LT(_BETA, KC_SPC), LT(_MOUS, KC_ENT),    KC_TRNS, KC_TRNS, KC_TRNS
   )
 
   ,[_BETA] = LAYOUT_split_3x5_3( 
-        KC_J, KC_M, KC_B, KC_QUOT,KC_SCLN,                   KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
-        KC_V, KC_C, KC_L, KC_COMM, KC_DOT,                   KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
-        KC_X, KC_G, KC_K, KC_Z, KC_Q,                  KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
+        KC_J, KC_K, KC_M,  KC_QUOT,KC_SCLN,                   KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
+        KC_Y, KC_P, KC_L, KC_DOT,  KC_Q,                KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
+        KC_X, KC_B,KC_V, KC_COMM,   KC_Z,                   KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
                           KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS, KC_TRNS
 )
   ,[_NUMB] = LAYOUT_split_3x5_3( 
@@ -66,14 +66,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ,[_NAVI] = LAYOUT_split_3x5_3( 
         KC_LALT, KC_DEL, KC_UP, KC_LCBR, KC_RCBR,          KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
         KC_LCTL, KC_LEFT, KC_DOWN, KC_RIGHT, KC_PIPE,       KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
-        KC_LSFT, KC_TRNS, DF(_ALPH), KC_LBRC, KC_RBRC,        KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
+        KC_LSFT, KC_LGUI, DF(_ALPH), KC_LBRC, KC_RBRC,        KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
                           KC_BSPC, KC_SPC, KC_ENT,         KC_TRNS, KC_TRNS, KC_TRNS
   )
 
   ,[_MOUS] = LAYOUT_split_3x5_3( 
         KC_DEL, KC_MS_L, KC_MS_U, KC_MS_R, KC_QUES,   KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
         JON, G(KC_S), KC_MS_D, KC_GRV, KC_SLSH,   KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
-        G(KC_Z), G(KC_X), G(KC_C), G(KC_V), G(KC_B),  KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
+        G(KC_Z), G(KC_X), G(KC_C), G(KC_V), G(KC_SPC),  KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS, KC_TRNS,
                           KC_BTN1, KC_BTN2, KC_TRNS,   KC_TRNS, KC_TRNS, KC_TRNS
   )
 
