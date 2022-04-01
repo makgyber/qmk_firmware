@@ -14,16 +14,17 @@
 #define MOUSEKEY_WHEEL_TIME_TO_MAX 40
 
 #define KC_SPM1 LSFT_T(KC_SPC)
-#define KC_BSM2 LT(2, KC_BSPC)
+#define KC_BSM2 LT(_NUMROW, KC_BSPC)
 #define KC_GUTA GUI_T(KC_ENT)
-#define KC_CLGV LT(3, KC_SPC)
+#define KC_CLGV LT(_NAV, KC_SPC)
 
 enum custom_layers {
   _QWERTY,
-  _AKIN,
-  _LOWER,
-  _RAISE,
+  _NUMROW,
+  _NAV,
   _NUMPAD,
+  _AKIN,
+  _AKIN2,
 };
 
 enum custom_keycodes {
@@ -42,23 +43,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                 _______, _______,_______, _______,         KC_J, _______, _______, _______
   ),
 
-//   [_AKIN] = LAYOUT( /* WORKMAN */
-//     KC_Q,   KC_D,    KC_R,   KC_W,  KC_M,                   CTL_T(KC_ENT),  LALT_T(KC_DOT),   GUI_T(KC_COMM), KC_L,  KC_O,   
-//     KC_A,       KC_S,    KC_H,      KC_T,    KC_G,              KC_Y,    KC_SPM1, KC_BSM2,   KC_SCLN, KC_K ,
-//     LCTL_T(KC_Z),  LALT_T(KC_X),  LSFT_T(KC_C),   KC_V,   KC_B,         KC_I,    KC_P,  KC_U,    KC_F,  KC_J,   
-//              KC_CLGV, KC_GUTA,  _______, _______,           _______, KC_E,  _______, _______,
-//                 _______, _______,_______, _______,         KC_N, _______, _______, _______
-//   ),
-
-    [_AKIN] = LAYOUT( /* COLEMAK-DH-KO */
-    KC_Q,   KC_W,   KC_D, KC_F,  KC_SCLN,                     CTL_T(KC_ENT),  LALT_T(KC_DOT),   GUI_T(KC_COMM), KC_M,  KC_O,   
-    LT(_NUMPAD, KC_A),  KC_S, KC_R,      KC_T,    KC_G,                  KC_H,    KC_SPM1, KC_BSM2,   KC_P, KC_K ,
-    LCTL_T(KC_Z),  LALT_T(KC_X),  LSFT_T(KC_C),  KC_V,  KC_B,          KC_I,    KC_L,   KC_U,    KC_Y, KC_J,   
-             KC_CLGV, KC_GUTA,  _______, _______,           _______, KC_E,  _______, _______,
-                _______, _______,_______, _______,         KC_N, _______, _______, _______
-  ),
-
-  [_LOWER] = LAYOUT( /* [> LOWER <] */
+  [_NUMROW] = LAYOUT( /* [> LOWER <] */
     KC_EXLM,   KC_AT,    KC_HASH,   KC_DLR,  KC_PERC,        KC_QUES, KC_SLSH,   KC_TILD,   KC_GT,    KC_9,
     KC_1,       KC_2,    KC_3,      KC_4,    KC_5,            KC_6,    _______, _______,   KC_RPRN,     KC_LT,  
     KC_MS_L,  KC_MS_D,   KC_MS_U,   KC_MS_R, KC_BTN1,          KC_0,  KC_LPRN,KC_ASTR, KC_AMPR,     KC_CIRC,
@@ -66,7 +51,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                     _______, _______, _______, _______,       KC_7, _______, _______, _______
   ),
 
-  [_RAISE] = LAYOUT( /* [> RAISE <] */
+  [_NAV] = LAYOUT( /* [> RAISE <] */
     KC_ESC,    KC_DEL,   KC_UP,  DF(_QWERTY), DF(_AKIN),             KC_RCTL, KC_RALT,  KC_BSLS, KC_RBRC,  KC_EQL,   
     KC_TAB,   KC_LEFT,  KC_DOWN,  KC_RGHT, ARROW,                  KC_LCBR,  _______,_______, KC_DQUO, KC_LBRC, 
     KC_LCTL,  KC_LALT, KC_LSFT,  JON,   DARROW,               KC_QUOT, KC_PLUS,KC_UNDS, KC_PIPE,KC_GRV,
@@ -80,7 +65,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_LCTL,  KC_4,  KC_5,  KC_6, KC_MINS,               KC_QUOT, KC_PLUS,KC_UNDS, KC_PIPE,KC_GRV,
                                     _______, _______, _______, _______,       _______, KC_MINS,_______, _______, 
                                     _______, _______, _______, _______,       KC_RCBR, _______, _______, _______
-  )
+  ),
+
+  [_AKIN] = LAYOUT( /* COLEMAK-DH-KO */
+    LALT_T(KC_W), KC_I, KC_O, KC_U,   LALT_T(KC_C),                               _______, _______, _______, _______,       _______,
+    LCTL_T(KC_A), KC_T, KC_E,KC_N ,  LCTL_T(KC_H),               _______, _______, _______, _______,       _______,
+    LSFT_T(KC_S), KC_R, KC_D, KC_F, LSFT_T(KC_G),            _______, _______, _______, _______,       _______,
+             KC_CLGV, LT(_AKIN2, KC_SPC),  _______, _______,           _______, _______,_______, _______,
+                _______, _______,_______, _______,         _______, _______,_______, _______
+  ),
+
+  [_AKIN2] = LAYOUT( /* COLEMAK-DH-KO */
+    KC_J, KC_K, KC_M,  DF(_QWERTY),KC_ENT,                               _______, _______, _______, _______,       _______,
+    KC_V, KC_P, KC_L, KC_COMM, KC_DOT,                   _______, _______, _______, _______,       _______,
+    KC_X, KC_Y, KC_B, KC_Z, KC_Q,           _______, _______, _______, _______,       _______,
+             _______, _______,_______, _______,           _______, _______,_______, _______,
+                _______, _______,_______, _______,         _______, _______,_______, _______
+  ),
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
