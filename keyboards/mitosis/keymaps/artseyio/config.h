@@ -1,4 +1,4 @@
 #pragma once
 
 
-#define COMBO_COUNT 37
+#define COMBO_COUNT 38

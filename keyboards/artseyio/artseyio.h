@@ -18,6 +18,36 @@
 
 #include "quantum.h"
 
+#define CB_A LT(_ENC, KC_A)
+#define CB_E LT(_SYM, KC_E)
+#define CB_S LT(_NUM, KC_S)
+#define CB_O LT(_AKIN, KC_O)
+#define CB_SAVE G(KC_S)
+#define CB_UNDO G(KC_Z)
+#define CB_CUT G(KC_X)
+#define CB_COPY G(KC_C)
+#define CB_PASTE G(KC_V)
+#define CB_RUN G(KC_SPC)
+
+enum custom_layers {
+  _BASE,
+  _NUM,
+  _ENC,
+  _SYM,
+  _NAV,
+  _MOUSE,
+  _AKIN,
+  _ACTS,
+};
+
+enum custom_keycodes {
+    JON = SAFE_RANGE, 
+    ARROW, 
+    DARROW,
+    HOME,
+};
+
+
 /* This is a shortcut to help you visually see your layout.
  *
  * The first section contains all of the arguments representing the physical

@@ -1,0 +1,51 @@
+
+
+/* LETTERS */
+    COMBO(CB_B, KC_B),
+    COMBO(CB_C, KC_C),
+    COMBO(CB_D, KC_D),
+    COMBO(CB_F, KC_F),
+    COMBO(CB_G, KC_G),
+    COMBO(CB_H, KC_H),
+    COMBO(CB_J, KC_J),
+    COMBO(CB_K, KC_K),
+    COMBO(CB_L, KC_L),
+    COMBO(CB_M, KC_M),
+    COMBO(CB_N, KC_N),
+    COMBO(CB_P, KC_P),
+    COMBO(CB_Q, KC_Q),
+    COMBO(CB_U, KC_U),
+    COMBO(CB_V, KC_V),
+    COMBO(CB_W, KC_W),
+    COMBO(CB_X, KC_X),
+    COMBO(CB_Z, KC_Z),
+
+/* NUMBERS */
+    COMBO(CB_7, KC_7),
+    COMBO(CB_8, KC_8),
+    COMBO(CB_9, KC_9),
+    COMBO(CB_0, KC_0),
+
+/* SYMBOLS */
+    COMBO(CB_ENT, KC_ENT),
+    COMBO(CB_ESC, KC_ESC),
+    COMBO(CB_QUOT, KC_QUOT),
+    COMBO(CB_DOT, KC_DOT),
+    COMBO(CB_COMM, KC_COMMA),
+    COMBO(CB_SLS, KC_SLSH),
+    COMBO(CB_SPC, KC_SPC),
+    COMBO(CB_SPACE, KC_SPC),
+    COMBO(CB_BSPC, KC_BSPC),
+    COMBO(CB_TAB, KC_TAB),
+    COMBO(CB_DEL, KC_DEL),
+
+    /* MODIFIERS */
+    COMBO(CB_SHIFT, OSM(MOD_LSFT)),
+    COMBO(CB_GUI, OSM(MOD_LGUI)),
+    COMBO(CB_CTL, OSM(MOD_LCTL)),
+    COMBO(CB_ALT, OSM(MOD_LALT)),
+
+/* LAYERS */
+    COMBO(goTo_NAVI_combo, DF(_NAV)),
+    COMBO(goTo_MOUSE_combo, DF(_MOUSE)),
+    COMBO(goTo_ACTS_combo, OSL(_ACTS)),
