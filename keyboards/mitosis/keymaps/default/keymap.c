@@ -178,7 +178,7 @@ void matrix_scan_user(void) {
 
     switch (layer) {
     	case _MALT:
-    		set_led_off;
+    		set_led_red;
     		break;
         case _FUNCTION:
             set_led_blue;
@@ -190,6 +190,7 @@ void matrix_scan_user(void) {
         	set_led_green;
         	break;
         default:
+        set_led_green;
             break;
     }
 };
