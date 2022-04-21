@@ -37,9 +37,14 @@ enum custom_keycodes {
 #define CM_SPC LT(_AL2, KC_SPC)
 #define CM_BSN LT(_SM1, KC_BSPC)
 #define CM_TAB  LT(_NUM, KC_TAB)
-
-
-
+#define CB_R LT(_NAV, KC_R)
+#define CB_T LT(_MAC,KC_T)
+#define CB_I LSFT_T(KC_I)
+#define CB_A LSFT_T(KC_A)
+#define CB_L LSFT_T(KC_L)
+#define CB_G LCTL_T(KC_G)
+#define CB_D LALT_T(KC_D)
+#define CB_N LT(_MAC,KC_N)
 #define UNDO  G(KC_Z)
 #define CUT  G(KC_X)
 #define COPY  G(KC_C)
@@ -48,8 +53,8 @@ enum custom_keycodes {
 #define STOP  C(KC_C)
 
 // combos
-const uint16_t PROGMEM LR_MAC[] = { KC_L,  KC_G,KC_D, COMBO_END};
-const uint16_t PROGMEM LR_NAV[] = { KC_S,  KC_R, KC_T, COMBO_END};
+const uint16_t PROGMEM LR_MAC[] = { KC_A,CM_ENT, COMBO_END};
+const uint16_t PROGMEM LR_NAV[] = { KC_S,  CB_R , CB_T, COMBO_END};
 
 combo_t key_combos[COMBO_COUNT] = {
     COMBO(LR_MAC, OSL(_MAC)),
@@ -61,16 +66,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   [_AL1] = LAYOUT  (
         ____, ____, ____, ____, ____,       ____, ____, ____, ____, ____,
-        ____,   KC_L,  KC_G,KC_D, ____,       ____, KC_H, KC_U,  KC_O,  ____,
-        LSFT_T(KC_I),KC_S,  LT(_NAV, KC_R), LT(_MAC,KC_T),   ____,       ____,  LT(_MAC,KC_N), LT(_NAV, KC_E), KC_A, LSFT_T(KC_C),
-                    ____, CM_TAB, CM_ENT,       CM_SPC, CM_BSN, ____
+        ____,   CB_L, CB_G, CB_D, ____,       ____, KC_H, KC_U,  KC_O,  ____,
+       KC_A, KC_S, CB_R , CB_T,   ____,       ____,  CB_N, LT(_NAV, KC_E), KC_I, LSFT_T(KC_C),
+                    ____, CM_TAB, CM_ENT,      CM_SPC, CM_BSN, ____
   )
 
 
   ,[_AL2] = LAYOUT( 
         ____, ____, ____, ____, ____,       ____, ____, ____, ____, ____,
-        ____, KC_V, KC_W, KC_M, ____,       ____,KC_F , KC_Y, KC_Z, ____,
-        LSFT_T(KC_Q),KC_J, KC_P, KC_K, ____,       ____, KC_B, KC_COMMA, KC_X, KC_ENT, 
+        ____,  KC_W,KC_V, KC_M,____,       ____,KC_F , KC_Y, KC_Z, ____,
+        LSFT_T(KC_Q),KC_J, KC_P, KC_K, ____,       ____,  KC_B, KC_COMMA, KC_X, KC_ENT, 
                     ____, ____, ____,       ____, ____, ____
   )
 

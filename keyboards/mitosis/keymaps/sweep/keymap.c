@@ -36,9 +36,9 @@ enum custom_keycodes {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
  [_QWERTY] = LAYOUT( /* QWERTY */
-    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                 CTL_T(KC_ENT),  LALT_T(KC_DOT),   KC_COMM, KC_M,  KC_L,  
+    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                 LCTL_T(KC_ENT),  LALT_T(KC_DOT),   KC_COMM, KC_M,  KC_L,  
     LT(_NUMPAD, KC_A), KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_SPM1, KC_BSM2,   KC_P, KC_N ,
-    CTL_T(KC_Z), LALT_T(KC_X), LSFT_T(KC_C), KC_V,  KC_B,        KC_SCLN,    KC_O,   KC_I,  KC_U,     KC_Y, 
+    LCTL_T(KC_Z), LALT_T(KC_X), LSFT_T(KC_C), KC_V,  KC_B,        KC_SCLN,    KC_O,   KC_I,  KC_U,     KC_Y, 
              KC_CLGV, KC_GUTA,  _______, _______,           _______, KC_K,  _______, _______,
                 _______, _______,_______, _______,         KC_J, _______, _______, _______
   ),
