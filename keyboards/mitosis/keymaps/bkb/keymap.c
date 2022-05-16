@@ -20,7 +20,7 @@ enum custom_layers {
   _NUM,
   _NAV,
   _NUMPAD,
-  _MACRO,
+  _MACRO, 
 };
 
 enum custom_keycodes {
@@ -40,9 +40,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   )
 
   ,[_AKIN] = LAYOUT( 
-    KC_SCLN, KC_P, KC_U, KC_C, KC_J,           KC_K, KC_L, KC_D, KC_W, KC_Q, 
-    KC_A, KC_N, KC_I, KC_S, KC_B,              KC_V, KC_H, KC_T, KC_R, KC_O, 
-    LCTL_T(KC_ESC), KC_COMMA, KC_Y, KC_F, KC_Z,           KC_X, KC_M, KC_G, KC_DOT, KC_ENT,
+    KC_Q, KC_P, KC_Y, KC_C,KC_COMMA,          KC_DOT , KC_W, KC_U, KC_L,  KC_Z, 
+    KC_A, KC_N, KC_I, KC_S, KC_F,              KC_D, KC_T, KC_H, KC_O, KC_R,  
+    LCTL_T( KC_B), LALT_T(KC_V), LSFT_T(KC_J), KC_G, KC_SCLN,          KC_SLSH , KC_M, KC_K, KC_X, KC_ENT,
         _______, LT(_NAV,KC_E), GUI_T(KC_ENT), LT(_MACRO, KC_TAB),       LT(_NAV, KC_DEL),LSFT_T(KC_SPC), LT(_NUM, KC_BSPC),    _______ ,
                         _______, _______, _______, _______,       _______, _______, _______, _______
   )
