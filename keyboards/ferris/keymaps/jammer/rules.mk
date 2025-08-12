@@ -1,0 +1,5 @@
+BOOTMAGIC_ENABLE = yes      # Enable Bootmagic Lite
+TAP_DANCE_ENABLE = no
+COMBO_ENABLE = no
+RGBLIGHT_ENABLE = no
+SEND_STRING_ENABLE = yes
